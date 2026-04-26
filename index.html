@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decathlete | Home of Athletic Gear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>body{ 
+    font-family:'Poppins', sans-serif; 
+    background: #f4f7fb; 
+}
+header{
+    background: #0072ce; 
+    color:white; 
+    padding:15px 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 4px 12px #000000; 
+}
+.hero-slide{
+    height: 250px; 
+    background-size:cover; 
+    background-position: center; 
+    display:flex; 
+    align-items: center; 
+    justify-content:center; 
+    color: white; 
+    text-shadow: 2px 2px 10px #333333; 
+}
+.category-banner{
+    background: #0072ce; 
+    color:white; 
+    padding:15px 20px; 
+    margin-top: 30px; 
+    border-radius: 10px; 
+    font-weight: 700; 
+}
+.product-row{
+    display: flex; 
+    overflow-x:auto; 
+    gap:15px; 
+    padding:20px 0; 
+}
+.card{
+    min-width: 240px; 
+    border:none; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 10px #cccccc; 
+    transition:0.3s; 
+}
+.card:hover{
+    transform: translateY(-5px); 
+}
+.card img{
+    height: 180px; 
+    object-fit:cover; 
+    border-radius: 15px 15px 0 0; 
+}
+.cart-box{
+    background: #ffffff; 
+    padding:25px; 
+    border-radius: 15px; 
+    box-shadow: 0 8px 20px #999999; 
+    position: sticky; 
+    top: 100px; 
+}
+.remove-btn{
+    color:#ff4d4d; 
+    cursor: pointer; 
+    font-weight:bold; 
+    margin-left: 10px; 
+    transition: 0.2s; 
+}
+.remove-btn:hover{
+    color: #b30000; 
+}
+footer{
+    background: #222222; 
+    color:white; 
+    padding:40px 0; 
+    margin-top: 50px; 
+}
+.about-card{
+    border-left: 4px solid #0072ce; 
+    padding-left:15px; 
+    margin-bottom: 20px; 
+}
+.btn.btn-primary.w-100.fw-bold.py-2{
+    background-color:#0072ce;
+    color:white;
+    transition: all 0.4s ease;
+}
+.btn.btn-primary.w-100.fw-bold.py-2:hover{
+    background-color:white;
+    color:#0072ce;
+}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container d-flex justify-content-between align-items-center">
+        <h3 class="fw-bold m-0">DECATHLETE</h3>
+        <nav>
+            <a href="#shop" class="text-white me-3 text-decoration-none">Catalog</a>
+            <a href="about.html" class="text-white text-decoration-none">About Us</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero-slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438')">
+    <div class="text-center">
+        <h1 class="display-4 fw-bold">Athletic gear for Decathletic People</h1>
+        <p>Swimming - Cycling - Badminton - Football</p>
+    </div>
+</section>
+
+<div class="container mt-5" id="shop">
+    <div class="row">
+        <div class="col-lg-8" id="productsArea"></div>
+
+        <div class="col-lg-4">
+            <div class="cart-box">
+                <h4 class="fw-bold">Your Cart 🛒</h4>
+                <hr>
+                <ul id="cartList" class="list-unstyled">
+                    <p class="text-muted">No items added yet.</p>
+                </ul>
+                <h5 class="fw-bold mt-3">Total: ₱<span id="totalDisplay">0</span></h5>
+                
+                <form id="orderForm" action="http://52.74.133.173/cs3/checkout.php" method="POST">
+                    <div class="mt-4">
+                        <input type="text" name="cust_name" placeholder="Full Name" class="form-control mb-2" required>
+                        <input type="email" name="cust_email" placeholder="Email" class="form-control mb-2" required>
+                        <textarea name="cust_addr" placeholder="Shipping Address" class="form-control mb-3" required></textarea>
+                        
+                        <input type="hidden" name="cust_order" id="cust_order_input">
+                        
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">CHECKOUT</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer id="about">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h4>About Decathlete | Home of Athletic Gear</h4>
+                <p>We are an absolutely REAL athletic gear retailer with the goal of spreading the world of sports to the different communities around the universe.</p>
+            </div>
+            <div class="col-md-6">
+                <h4>Branches around the Globe</h4>
+                <div class="about-card">
+                    PSHS-CLC Multipurpose Gymnasium <strong>[first ever branch]</strong><br>
+                    Mojave Stage Pop-up <strong>[limited time: on the days April 10 and 17, 2026]</strong><br>
+                    Netherlands <strong>[previously Davao Branch]</strong><br>
+                    Karasuno High School <strong>[blonde people may buy at this branch for free]</strong><br>
+                    Alolan Pokemon Centers <strong>[first country to have our store nationwide!]</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+const products = [
+    ["Swim Goggles", 799, "https://assets.adidas.com/images/w_600,f_auto,q_auto/899db0de0b70447c98a3d49e31232df2_9366/Ripstream_Speed_Swim_Goggles_Black_JZ5729_01_hover_standard.jpg"],
+    ["Racing Cap", 450, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAnMt3YMe_Mu3aLdgfntZTJ60CydBUWq9hZQ&s"],
+    ["Kickboard", 650, "https://contents.mediadecathlon.com/p1125876/k$31ce3afa177829f48c89cb19e9f08714/triangle-swimming-kickboard-dark-blue-blue-nabaiji-8388630.jpg"],
+    ["Training Fins", 4488, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSu4lZbFMmtljJ9FcrXhy-vyyoxNmB6Oewuw&s"],
+    ["One Piece Suit", 1999, "https://contents.mediadecathlon.com/p2375385/k$b957120ad9a76daa1eba910fff6cf74e/women-s-one-piece-swimsuit-kamiye-blue-green-nabaiji-8645682.jpg"],
+    ["Bike Helmet", 2499, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ76wb8wbuWJl-0yYuAvCBuc9kkZ01411f1yQ&s"],
+    ["Cycling Gloves", 799, "https://contents.mediadecathlon.com/p3074456/k$1d0c8970e52d41fb7f84ca47157f0214/900-cycling-gloves-black-van-rysel-8901065.jpg"],
+    ["Bike Pump", 1200, "https://contents.mediadecathlon.com/p2737983/k$a64233f2a9da57ffa7202f3d74ea2f12/bike-floor-pump-100-decathlon-8787647.jpg"],
+    ["Water Bottle", 550, "https://contents.mediadecathlon.com/p2405864/k$a206f598c2fa1f150e7efc6fa1ae4f97/cycling-water-bottle-fastflow-l-800ml-trans-cn-van-rysel-8797503.jpg"],
+    ["Bike Light", 990, "https://contents.mediadecathlon.com/p2795507/k$b6943432a43bc65c95579e855f784ccb/battery-powered-front-rear-bike-light-sl110-black-decathlon-8600227.jpg"],
+    ["Badminton Racket", 3200, "https://contents.mediadecathlon.com/p2552426/k$f532a28329aff0fc4dc8585e601f15a7/adult-badminton-racket-fun-br130-blue-decathlon-8851496.jpg"],
+    ["Shuttlecock Set", 450, "https://ph-live-01.slatic.net/p/0354f2b8bdaa423395496ed1c4e3589a.jpg"],
+    ["Grip Tape", 180, "https://sportztrack.com/wp-content/uploads/2025/07/H1328e98dd697466189b19b555f910832T-scaled.jpg"],
+    ["Badminton Shoes", 2890, "https://contents.mediadecathlon.com/p2703006/k$3a8cbfdc57aa3fc4f3fb5591ed54a910/women-s-badminton-shoes-bs-lite-960-mauve-perfly-8842204.jpg"],
+    ["Sports Bag", 1400, "https://contents.mediadecathlon.com/p2038081/k$2375f49e688f12688078c456f5973b29/fitness-bag-20l-black-domyos-8643414.jpg"],
+    ["Football Boots", 3500, "https://contents.mediadecathlon.com/p2606601/k$14c3a72ceca95a398b476151fc05bb58/agility-100-fg-adult-dry-pitches-football-boots-black-kipsta-8397881.jpg"],
+    ["Match Ball", 1590, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMsOlco7dVOY3fOyc5p8-p72fzQbvwEDP1YQ&s"],
+    ["Shin Guards", 495, "https://bootcamp.com.ph/cdn/shop/files/SP0040-101-PHCFH001-2000copy_7392bde6-75e3-4ea5-843c-cb3056f9e709.jpg"],
+    ["Goalkeeper Gloves", 2100, "https://contents.mediadecathlon.com/p2585609/k$c266853b5915b6b1850da5d51f4b8b9f/kids-football-goalkeeper-gloves-100-superesist-kipsta-8801144.jpg"],
+    ["Team Jersey", 1200, "https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/E80176s10.jpg"]
+];
+
+const categories = ["Swimming", "Cycling", "Badminton", "Football"];
+let cart = [];
+let html = "";
+let pIdx = 0;
+categories.forEach(cat => {
+    html += `<div class="category-banner">${cat}</div><div class="product-row">`;
+    for(let i=0; i<5; i++){
+        let p = products[pIdx];
+        html += `
+            <div class="card">
+                <img src="${p[2]}">
+                <div class="card-body">
+                    <h6>${p[0]}</h6>
+                    <p class="text-primary fw-bold">₱${p[1]}</p>
+                    <button class="btn btn-sm btn-outline-primary w-100" onclick="addToCart('${p[0]}', ${p[1]})">Add to Cart</button>
+                </div>
+            </div>`;
+        pIdx++;
+    }
+    html += `</div>`;
+});
+document.getElementById("productsArea").innerHTML = html;
+function addToCart(name, price) {
+    cart.push({ "prod_name": name, "prod_price": price });
+    render();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    render();
+}
+
+function render() {
+    const list = document.getElementById("cartList");
+    const totalDisplay = document.getElementById("totalDisplay");
+    const hiddenInput = document.getElementById("cust_order_input");
+
+    if (cart.length === 0) {
+        list.innerHTML = `<p class="text-muted">No items added yet.</p>`;
+        totalDisplay.innerText = "0";
+        hiddenInput.value = "";
+        return;
+    }
+
+    let total = 0;
+    let listItems = "";
+    cart.forEach((item, index) => {
+        total += item.prod_price;
+        listItems += `<li class="d-flex justify-content-between mb-2">
+            <span>${item.prod_name} (₱${item.prod_price})</span>
+            <span class="remove-btn" onclick="removeItem(${index})">✕</span>
+        </li>`;
+    });
+
+    list.innerHTML = listItems;
+    totalDisplay.innerText = total.toLocaleString();
+    hiddenInput.value = JSON.stringify(cart);
+}
+</script>
+</body>
+</html>
